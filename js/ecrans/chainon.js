@@ -181,13 +181,13 @@ function etatRepondu(section, exercice, noms, reponse, donnees) {
   const justeExtrait = !!(extraitChoisi && extraitChoisi.juste);
   section.append(bandeauRetour(justeExtrait,
     justeExtrait
-      ? "Tu as repéré l'extrait qui trahit l'absence. Il est surligné dans la réponse B."
+      ? "Vous avez repéré l'extrait qui trahit l'absence. Il est surligné dans la réponse B."
       : "L'extrait qui trahissait l'absence est surligné dans la réponse B."));
 
   const nomChoisi = noms.get(reponse.brique) || reponse.brique;
   const texteExtrait = extraitChoisi ? sansGras(extraitChoisi.texte) : "";
   section.append(el("p", { class: "rappel-choix" },
-    `Tu avais choisi : ${nomChoisi}, puis l'extrait « ${texteExtrait} ».`));
+    `Vous aviez choisi : ${nomChoisi}, puis l'extrait « ${texteExtrait} ».`));
 
   section.append(el("div", { class: "solution" },
     el("h2", {}, "Solution"),

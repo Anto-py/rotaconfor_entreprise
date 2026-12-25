@@ -17,7 +17,7 @@ export function afficherErreur(conteneur, erreur) {
   conteneur.replaceChildren(
     el("section", { class: "carte erreur-chargement", role: "alert" },
       el("h1", {}, "Oups"),
-      el("p", {}, "Les exercices n'ont pas pu être chargés. Vérifie la connexion, puis recharge la page."),
+      el("p", {}, "Les exercices n'ont pas pu être chargés. Vérifiez la connexion, puis rechargez la page."),
       el("button", { type: "button", class: "retro-btn", onclick: () => location.reload() }, "Recharger"),
       el("details", { class: "erreur-chargement__detail" },
         el("summary", {}, "Détail pour le formateur"),

@@ -31,7 +31,7 @@ export function afficher(conteneur, contexte) {
 
   const tousTermines = etats.length > 0 && etats.every((e) => e.etat === "termine");
   if (tousTermines) {
-    section.append(message("Parcours complet : tu as joué les trois jeux.", "info"));
+    section.append(message("Parcours complet : vous avez joué les trois jeux.", "info"));
   }
 
   const conseille = etats.find((e) => e.etat !== "termine") || null;

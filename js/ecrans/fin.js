@@ -88,7 +88,7 @@ function encouragement() {
     onclick: () => document.dispatchEvent(new CustomEvent("memo:ouvrir")),
   }, "Ouvrir le mémo");
   return el("div", { class: "encouragement" },
-    el("p", {}, "Les quatre briques demandent un peu de pratique. Relis-les dans le mémo, puis rejoue ce jeu."),
+    el("p", {}, "Les quatre briques demandent un peu de pratique. Relisez-les dans le mémo, puis rejouez ce jeu."),
     el("div", { class: "actions" }, lien),
   );
 }
@@ -122,7 +122,7 @@ function tableau(idJeu, exercices, resultat) {
   );
 
   const table = el("table", { class: "table-bilan" },
-    el("caption", {}, "Tes points, exercice par exercice"),
+    el("caption", {}, "Vos points, exercice par exercice"),
     thead,
     tbody,
     tfoot,
@@ -143,7 +143,7 @@ function actions(idJeu, nomJeu, exercices, donnees, progression) {
   const boutonRejouer = el("button", {
     type: "button", class: "retro-btn retro-btn--secondaire",
     onclick: async () => {
-      const ok = await confirmer(`Effacer tes réponses au jeu « ${nomJeu} » et recommencer ?`, { libelleConfirmer: "Effacer et rejouer" });
+      const ok = await confirmer(`Effacer vos réponses au jeu « ${nomJeu} » et recommencer ?`, { libelleConfirmer: "Effacer et rejouer" });
       if (!ok) return;
       progression.effacerJeu(exercices.map((e) => e.id));
       location.hash = `#${idJeu}/${exercices[0].id}`;

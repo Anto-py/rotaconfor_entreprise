@@ -57,7 +57,7 @@ export function afficher(conteneur, contexte) {
   }));
 
   section.append(el("p", { class: "consigne" },
-    "Voici la réponse de l'IA. Retrouve le prompt qui l'a produite."));
+    "Voici la réponse de l'IA. Retrouvez le prompt qui l'a produite."));
 
   section.append(el("div", { class: "reponse-ia" }, texteRiche(exercice.reponse)));
 
@@ -84,7 +84,7 @@ function saisieInitiale(reponse) {
 // État 1 : reconstitution du prompt.
 function etape1(section, exercice, noms, reponse, progression, conteneur, contexte) {
   section.append(el("p", { class: "consigne" },
-    "Pour chaque brique, écris ce que tu devines du prompt."));
+    "Pour chaque brique, écrivez ce que vous devinez du prompt."));
 
   const saisies = saisieInitiale(reponse);
   const zones = [];
@@ -193,7 +193,7 @@ function correction(section, exercice, noms, reponse, lectureSeule) {
 
   const enregistrees = lectureSeule && Array.isArray(reponse.cases) ? reponse.cases : [];
   const fieldset = el("fieldset", { class: "autocorrection" },
-    el("legend", {}, "Autocorrection : coche les briques dont tu avais l'idée essentielle."));
+    el("legend", {}, "Autocorrection : cochez les briques dont vous aviez l'idée essentielle."));
   const inputs = BRIQUES.map((id, i) => {
     const nom = noms.get(id) || id;
     const vide = texteVide(saisie[i]);
@@ -244,7 +244,7 @@ function etatRepondu(section, exercice, noms, reponse, donnees) {
   const { cases } = correction(section, exercice, noms, reponse, true)();
   const nombre = cases.filter(Boolean).length;
   section.append(el("p", { class: "rappel-choix" },
-    `Tu avais l'idée essentielle de ${nombre} ${nombre <= 1 ? "brique" : "briques"} sur 4.`));
+    `Vous aviez l'idée essentielle de ${nombre} ${nombre <= 1 ? "brique" : "briques"} sur 4.`));
 
   const index = donnees.detective.findIndex((e) => e.id === exercice.id);
   const suivant = donnees.detective[index + 1];

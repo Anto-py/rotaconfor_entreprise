@@ -94,7 +94,7 @@ function etape1(section, manche, noms, progression, conteneur, contexte) {
 
 // Étape 2 : cocher les briques fautives du prompt saboté.
 function etape2(section, manche, noms, reponse, progression, conteneur, contexte) {
-  section.append(el("p", { class: "consigne" }, "Coche les briques fautives de ce prompt."));
+  section.append(el("p", { class: "consigne" }, "Cochez les briques fautives de ce prompt."));
 
   const juste = reponse.designe === manche.sabote;
   const commentaire = juste
@@ -142,7 +142,7 @@ function etatRepondu(section, manche, noms, reponse, progression, donnees) {
     : `Le prompt saboté était le prompt ${manche.sabote}.`;
   section.append(bandeauRetour(juste, commentaire));
 
-  section.append(el("p", { class: "rappel-choix" }, `Tu avais désigné le prompt ${reponse.designe}.`));
+  section.append(el("p", { class: "rappel-choix" }, `Vous aviez désigné le prompt ${reponse.designe}.`));
 
   const cochees = new Set(reponse.cochees || []);
   const prompt = el("div", { class: "prompt-saboteur" },
@@ -170,7 +170,7 @@ function etatRepondu(section, manche, noms, reponse, progression, donnees) {
 
 // Tableau brique par brique des verdicts.
 function tableVerdicts(manche, noms, cochees) {
-  const entetes = ["Brique", "Ton choix", "Verdict", "Ton jugement", "Pourquoi"];
+  const entetes = ["Brique", "Votre choix", "Verdict", "Votre jugement", "Pourquoi"];
   const thead = el("thead", {}, el("tr", {}, entetes.map((h) => el("th", { scope: "col" }, h))));
 
   const lignes = BRIQUES.map((id) => {
@@ -181,9 +181,9 @@ function tableVerdicts(manche, noms, cochees) {
     const choix = cochee ? "Cochée fautive" : "Laissée saine";
     return el("tr", {},
       el("td", { "data-libelle": "Brique" }, el("span", { class: "brique__pastille brique__pastille--" + id, "aria-hidden": "true" }, nomInitiale(id)), " ", noms.get(id) || id),
-      el("td", { "data-libelle": "Ton choix" }, choix),
+      el("td", { "data-libelle": "Votre choix" }, choix),
       el("td", { "data-libelle": "Verdict" }, fautive ? "Fautive" : "Saine"),
-      el("td", { "data-libelle": "Ton jugement", class: juste ? "verdict--juste" : "verdict--faux" }, juste ? "✓ Juste" : "✗ Faux"),
+      el("td", { "data-libelle": "Votre jugement", class: juste ? "verdict--juste" : "verdict--faux" }, juste ? "✓ Juste" : "✗ Faux"),
       el("td", { "data-libelle": "Pourquoi" }, verdict.pourquoi ? texteRiche(verdict.pourquoi) : null),
     );
   });
