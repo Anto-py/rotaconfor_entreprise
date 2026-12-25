@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoTaConFor en entreprise, trois jeux pour apprendre à prompter</title>
+  <meta name="description" content="Trois jeux pour apprendre à rédiger une demande claire à une IA, avec des situations de travail administratif.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;700&family=Inter:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/composants.css">
+  <link rel="stylesheet" href="css/ecrans.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="entete">
+    <a class="entete__titre" href="#jeux">RoTaConFor</a>
+    <button type="button" class="retro-btn retro-btn--secondaire" id="bouton-memo" hidden>Mémo</button>
+  </header>
+  <main id="ecran" tabindex="-1"></main>
+  <footer class="retro-footer">
+    <p class="retro-footer-ornament" aria-hidden="true">❧</p>
+    <p class="retro-footer-credit">
+      Made by <a href="https://www.linkedin.com/in/antonin-bareau/" target="_blank" rel="noopener noreferrer" class="retro-footer-link">Antonin Bareau</a> avec l’aide essentielle d’un ou plusieurs LLM
+    </p>
+    <p class="retro-footer-licence">
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer" class="retro-footer-link">Licence Creative Commons : CC-BY-NC-SA</a>
+    </p>
+  </footer>
+  <aside class="panneau" id="memo" hidden aria-label="Mémo"></aside>
+  <div class="bandeau-confirmation" id="confirmation" hidden role="alertdialog" aria-live="assertive"></div>
+</body>
+</html>

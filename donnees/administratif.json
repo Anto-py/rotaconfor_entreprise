@@ -1,0 +1,466 @@
+{
+  "public": {
+    "id": "administratif",
+    "nom": "Travail administratif"
+  },
+  "modele": {
+    "titre": "Un prompt en quatre briques",
+    "exemple_id": "C1",
+    "briques": [
+      {
+        "id": "role",
+        "nom": "Rôle",
+        "definition": "Depuis quelle position répondre.",
+        "exemple": "Tu travailles au service comptabilité d'une petite entreprise."
+      },
+      {
+        "id": "tache",
+        "nom": "Tâche",
+        "definition": "Ce qu'on veut obtenir, en un verbe.",
+        "exemple": "Rédige un courriel de relance pour une facture impayée."
+      },
+      {
+        "id": "contexte",
+        "nom": "Contexte",
+        "definition": "Ce qu'elle ne peut pas deviner : pour qui, dans quelles circonstances, avec quelles contraintes.",
+        "exemple": "La facture, de 1 240 €, est échue depuis 18 jours. Le client est fidèle depuis six ans et c'est son premier retard. Il vient de changer de comptable. On veut être payé sans abîmer la relation."
+      },
+      {
+        "id": "format",
+        "nom": "Format",
+        "definition": "La forme attendue : longueur, structure, ton, et ce dont on ne veut pas.",
+        "exemple": "100 mots maximum, vouvoiement, ton courtois. Une seule demande, en fin de message. Pas de vocabulaire juridique."
+      }
+    ]
+  },
+  "types_fautes": [
+    {
+      "type": "Donnée identifiante",
+      "exemple": "Nom, adresse, numéro de client, CV complet"
+    },
+    {
+      "type": "Document confidentiel",
+      "exemple": "Contrat, devis ou fichier de salaires collé dans un outil que l'entreprise n'a pas validé"
+    },
+    {
+      "type": "Donnée de santé",
+      "exemple": "Diagnostic, motif d'un arrêt de travail, associés à une personne"
+    },
+    {
+      "type": "Jugement sur une personne",
+      "exemple": "« Il est réputé peu fiable »"
+    },
+    {
+      "type": "Décision confiée à l'IA",
+      "exemple": "Choisir un candidat, décider d'une sanction"
+    },
+    {
+      "type": "Information inventée",
+      "exemple": "Demander à l'IA des chiffres qu'elle ne peut pas connaître"
+    },
+    {
+      "type": "Rôle inadapté",
+      "exemple": "Posture hors du métier ou en conflit d'intérêts"
+    }
+  ],
+  "chainon": [
+    {
+      "id": "C1",
+      "titre": "La facture oubliée",
+      "difficulte": "facile",
+      "prompt": {
+        "role": "Tu travailles au service comptabilité d'une petite entreprise.",
+        "tache": "Rédige un courriel de relance pour une facture impayée.",
+        "contexte": "La facture, de 1 240 €, est échue depuis 18 jours. Le client est fidèle depuis six ans et c'est son premier retard. Il vient de changer de comptable. On veut être payé sans abîmer la relation.",
+        "format": "100 mots maximum, vouvoiement, ton courtois. Une seule demande, en fin de message. Pas de vocabulaire juridique."
+      },
+      "reponse_a": "Bonjour,\n\nNotre facture de 1 240 € est arrivée à échéance il y a 18 jours et nous n'avons pas encore reçu votre paiement.\n\nC'est la première fois en six ans que cela se produit. Elle s'est peut-être égarée lors de votre changement de comptable : je vous en joins une copie.\n\nPourriez-vous me dire quand le paiement sera effectué ?\n\nBien à vous,\n[Nom], service comptabilité",
+      "reponse_b": "Bonjour,\n\nSauf erreur de notre part, une de nos factures, arrivée à échéance il y a quelque temps, reste impayée.\n\nIl s'agit sans doute d'un simple oubli. Le respect des délais de paiement est important pour le bon fonctionnement de notre entreprise.\n\nPourriez-vous nous dire quand le paiement sera effectué ?\n\nBien à vous,\n[Nom], service comptabilité",
+      "brique_manquante": "contexte",
+      "extraits": [
+        {
+          "texte": "Pourriez-vous nous dire quand le paiement sera effectué ?",
+          "juste": false
+        },
+        {
+          "texte": "arrivée à échéance il y a quelque temps",
+          "juste": true
+        },
+        {
+          "texte": "service comptabilité",
+          "juste": false
+        }
+      ],
+      "solution": "Le contexte. Indices : ni montant ni durée (« il y a quelque temps »), et une leçon sur les délais de paiement qui tombe mal chez un client fidèle. La forme est respectée, mais le contenu est vague, parce que l'IA ne sait rien de la situation."
+    },
+    {
+      "id": "C2",
+      "titre": "Le compte rendu de réunion",
+      "difficulte": "facile",
+      "prompt": {
+        "role": "Tu es assistant de direction et tu rédiges les comptes rendus des réunions d'équipe.",
+        "tache": "Rédige le compte rendu de cette réunion.",
+        "contexte": "Réunion du 4 mai sur le déménagement du service au 2e étage, prévu le 19 juin. Décisions : le service achats choisit le déménageur avant le 15 mai, chacun vide son armoire avant le 12 juin, le service informatique débranche les postes le 18 juin. La répartition des bureaux n'est pas réglée.",
+        "format": "Un tableau (action, responsable, échéance), puis une seule phrase sur ce qui reste à régler. Pas de résumé des discussions."
+      },
+      "reponse_a": "| Action | Responsable | Échéance |\n|---|---|---|\n| Choisir le déménageur | Service achats | Avant le 15 mai |\n| Vider son armoire | Chaque membre du service | Avant le 12 juin |\n| Débrancher les postes | Service informatique | 18 juin |\n| Déménager au 2e étage | Tout le service | 19 juin |\n\nReste à régler : la répartition des bureaux.",
+      "reponse_b": "**Compte rendu de la réunion du 4 mai**\n\n**Objet.** Déménagement du service au 2e étage, prévu le 19 juin.\n\n**Déroulement.** La réunion a commencé par un rappel du projet. Les participants ont ensuite échangé sur l'organisation du déménagement.\n\n**Décisions.** Le service achats choisira le déménageur avant le 15 mai. Chacun videra son armoire avant le 12 juin. Le service informatique débranchera les postes le 18 juin.\n\n**Points en suspens.** La répartition des bureaux n'est pas encore réglée. Elle fera l'objet d'une prochaine discussion.\n\n**Conclusion.** La réunion a permis de clarifier les prochaines étapes.",
+      "brique_manquante": "format",
+      "extraits": [
+        {
+          "texte": "Le service informatique débranchera les postes le 18 juin.",
+          "juste": false
+        },
+        {
+          "texte": "La répartition des bureaux n'est pas encore réglée.",
+          "juste": false
+        },
+        {
+          "texte": "Les participants ont ensuite échangé sur l'organisation du déménagement.",
+          "juste": true
+        }
+      ],
+      "solution": "Le format. Indices : des rubriques rédigées au lieu d'un tableau, un récit de la réunion alors que le prompt n'en voulait pas, une conclusion qui n'apprend rien. Les dates et les responsables sont pourtant exacts : c'est la forme qui a disparu, pas la situation."
+    },
+    {
+      "id": "C3",
+      "titre": "La cliente mécontente",
+      "difficulte": "moyen",
+      "prompt": {
+        "role": "Tu es responsable du service clients. Pour toi, une réclamation est d'abord une information : tu cherches ce qui a raté chez vous avant de défendre l'entreprise.",
+        "tache": "Réponds au courriel d'une cliente mécontente.",
+        "contexte": "Elle a reçu hier, en bon état, 40 chaises de bureau commandées pour ses équipes. La livraison avait 9 jours de retard, à cause du transporteur. Entre-temps, elle a appelé trois fois sans obtenir de réponse.",
+        "format": "120 mots maximum, vouvoiement. Termine par une proposition concrète."
+      },
+      "reponse_a": "Madame,\n\nVous avez attendu vos 40 chaises neuf jours de trop, et vous nous avez appelés trois fois sans obtenir de réponse. Le retard vient du transporteur. Le silence vient de nous : nous aurions dû vous prévenir dès le premier jour.\n\nJe voudrais comprendre où vos appels se sont perdus. Vous souvenez-vous des jours où vous avez téléphoné, et de ce qu'on vous a dit ?\n\nJe vous propose de vous appeler moi-même cette semaine, au moment qui vous convient.\n\nBien à vous,\n[Nom], service clients",
+      "reponse_b": "Madame,\n\nNous avons bien reçu votre réclamation concernant votre commande de 40 chaises de bureau.\n\nLe retard de 9 jours est dû à notre transporteur et ne relève pas de notre responsabilité. Nos lignes ont par ailleurs connu une forte affluence, ce qui explique que vos trois appels n'aient pas abouti.\n\nNous constatons que la marchandise vous a été livrée hier en bon état.\n\nNous vous proposons de nous écrire par courriel pour vos prochaines demandes.\n\nBien à vous,\n[Nom], service clients",
+      "brique_manquante": "role",
+      "extraits": [
+        {
+          "texte": "ne relève pas de notre responsabilité",
+          "juste": true
+        },
+        {
+          "texte": "votre commande de 40 chaises de bureau",
+          "juste": false
+        },
+        {
+          "texte": "Nous vous proposons de nous écrire par courriel pour vos prochaines demandes.",
+          "juste": false
+        }
+      ],
+      "solution": "Le rôle. Indices : « ne relève pas de notre responsabilité », « Nous constatons que… ». Sans rôle, l'IA prend ici une posture courante dans ce genre de courrier, celle de l'entreprise qui se défend. Elle invente même une excuse, la « forte affluence ». Les faits et la forme demandée sont pourtant respectés.\n\nÀ dire au débriefing : « Tu es responsable du service clients » n'aurait pas suffi. Un rôle utile dit comment on regarde la situation, pas seulement quel métier on exerce."
+    },
+    {
+      "id": "C4",
+      "titre": "La note sur le télétravail",
+      "difficulte": "difficile",
+      "prompt": {
+        "role": "Tu travailles aux ressources humaines et tu prépares les notes destinées au personnel.",
+        "tache": "Repère ce que cette note laisse dans le flou et qu'il faut trancher avant de la publier.",
+        "contexte": "Extrait fictif de la note : « Le télétravail est autorisé deux jours par semaine, avec l'accord du responsable. La demande se fait à l'avance. Le travailleur reste joignable pendant ses heures de travail. » La note doit paraître lundi. Elle concerne 60 personnes.",
+        "format": "Cinq points maximum, numérotés, une ou deux phrases courtes par point. Langage simple."
+      },
+      "reponse_a": "1. « À l'avance » : la veille ou deux semaines avant ? Chacun comprendra autre chose.\n2. L'accord du responsable vaut-il une fois pour toutes, ou pour chaque journée ?\n3. Que se passe-t-il s'il refuse ? La note ne dit pas s'il doit expliquer son refus.\n4. « Joignable » : par téléphone, par messagerie, en combien de temps ?\n5. Les deux jours sont-ils fixes ? Peut-on les reporter à la semaine suivante ?",
+      "reponse_b": "**Le télétravail en bref**\n\nCes règles concernent les 60 membres du personnel.\n\n1. Vous pouvez télétravailler deux jours par semaine.\n2. Votre responsable doit donner son accord.\n3. Faites votre demande à l'avance.\n4. Restez joignable pendant vos heures de travail.\n\nLe service des ressources humaines",
+      "brique_manquante": "tache",
+      "extraits": [
+        {
+          "texte": "Ces règles concernent les 60 membres du personnel.",
+          "juste": false
+        },
+        {
+          "texte": "Faites votre demande à l'avance.",
+          "juste": true
+        },
+        {
+          "texte": "Le service des ressources humaines",
+          "juste": false
+        }
+      ],
+      "solution": "La tâche. Indices : la réponse B recopie « à l'avance » sans remarquer que l'expression est floue. Elle ne contient rien qui ne soit déjà dans la note. Sans verbe, l'IA choisit la tâche la plus probable, c'est-à-dire reformuler. La réponse A, elle, cherche ce qui manque.\n\nÀ dire au débriefing : C'est l'exemple le plus difficile, parce que la réponse B est propre et utilisable. Elle répond bien, mais à une question que personne n'a posée."
+    }
+  ],
+  "detective": [
+    {
+      "id": "D1",
+      "titre": "L'exercice d'évacuation",
+      "difficulte": "facile",
+      "reponse": "**Courriel**\n\nBonjour à toutes et à tous,\nUn exercice d'évacuation aura lieu le jeudi 8 octobre à 10 h. Il durera environ 20 minutes. Au signal, quittez le bâtiment par les escaliers et rejoignez le parking visiteurs. Fermez les fenêtres avant de sortir. Si vous recevez un visiteur, accompagnez-le.\nLe service prévention\n\n**Affichette**\n\nEXERCICE D'ÉVACUATION\nJeudi 8 octobre, 10 h\nPrenez les escaliers, pas l'ascenseur.\nRassemblement : parking visiteurs.\nDurée : 20 minutes.",
+      "prompt": {
+        "role": "Tu travailles au service prévention d'une entreprise.",
+        "tache": "Rédige un message pour annoncer un exercice d'évacuation au personnel.",
+        "contexte": "Exercice le jeudi 8 octobre à 10 h, durée 20 minutes. Rassemblement sur le parking visiteurs. L'ascenseur est interdit. Des visiteurs peuvent être présents : la personne qui les reçoit les accompagne.",
+        "format": "Deux versions : un courriel de 60 mots maximum et une affichette de cinq lignes."
+      },
+      "ajouts": "« Fermez les fenêtres avant de sortir » ne figure pas dans le prompt : l'IA l'a ajouté. La consigne paraît raisonnable, mais c'est au service prévention de dire si elle est la bonne. Il faut toujours vérifier ce que l'IA ajoute de sa propre initiative."
+    },
+    {
+      "id": "D2",
+      "titre": "Le classement des factures",
+      "difficulte": "moyen",
+      "reponse": "**Classer une facture reçue par courriel**\n\n1. Ouvrir la pièce jointe et vérifier que c'est bien une facture, pas un devis ni un rappel.\n2. Regarder le montant. Au-delà de 2 500 €, demander l'accord du responsable avant de continuer.\n3. Enregistrer le fichier sous ce nom : date, fournisseur, numéro. Exemple : 2026-03-12_papeterie_0457.\n4. Le ranger dans le dossier partagé « Factures », dans l'année puis dans le mois.\n5. Déplacer le courriel dans le dossier « Traité ».\n\n**En cas de doute** : ne rien supprimer, laisser le courriel dans la boîte de réception et poser la question au responsable.",
+      "prompt": {
+        "role": "Tu es employé administratif et tu as l'habitude de former des remplaçants.",
+        "tache": "Rédige la procédure de classement des factures reçues par courriel.",
+        "contexte": "Un intérimaire la suivra seul, dès son premier jour, pendant les vacances du titulaire. Les factures vont dans le dossier partagé « Factures », classé par année puis par mois. Le nom du fichier contient la date, le fournisseur et le numéro. Au-delà de 2 500 €, il faut l'accord du responsable. Une fois traité, le courriel va dans « Traité ».",
+        "format": "Six étapes numérotées au maximum, chacune commençant par un verbe à l'infinitif. Un exemple de nom de fichier. Termine par ce qu'il faut faire en cas de doute."
+      },
+      "invisible": "L'intérimaire et son premier jour n'apparaissent nulle part. On les devine seulement au niveau de détail : la procédure explique ce qu'un titulaire ferait sans y penser."
+    },
+    {
+      "id": "D3",
+      "titre": "Le refus au fournisseur",
+      "difficulte": "difficile",
+      "reponse": "Madame,\n\nMerci pour votre offre et pour le temps consacré à la visite de nos bureaux.\n\nNous avons choisi une autre société pour l'entretien de nos locaux. Nous avions besoin de cinq passages par semaine, et votre offre en prévoyait trois.\n\nLe contrat court sur deux ans. Nous lancerons ensuite un nouvel appel d'offres, auquel vous serez la bienvenue.\n\nBien à vous,\n[Nom], service des achats",
+      "prompt": {
+        "role": "Tu es responsable des achats et tu tiens à garder de bonnes relations avec les fournisseurs que tu ne retiens pas.",
+        "tache": "Rédige un courriel de refus à une société de nettoyage.",
+        "contexte": "Elle a visité les bureaux avant de remettre son offre. Elle propose trois passages par semaine, il en fallait cinq. Elle était aussi 12 % plus chère que la société retenue. Le contrat dure deux ans, puis un nouvel appel d'offres sera lancé.",
+        "format": "100 mots maximum, vouvoiement. Une seule raison, factuelle. Ne parle pas du prix et ne nomme pas la société retenue."
+      },
+      "invisible": "L'écart de prix. L'IA le connaissait et l'a tu, parce que le format le demandait. Une consigne qui interdit ne laisse pas de trace : on ne la devine que par ce qui manque."
+    },
+    {
+      "id": "D4",
+      "titre": "Les congés qui se perdent",
+      "difficulte": "expert",
+      "reponse": "Trois façons de demander un congé pour douze personnes, cela fait beaucoup de chemins où une demande peut se perdre. Partons d'un cas précis plutôt que d'une impression générale.\n\nPouvez-vous me raconter le parcours de la dernière demande qui s'est égarée ?",
+      "prompt": {
+        "role": "Tu es conseiller en organisation et tu te méfies des solutions trouvées trop vite.",
+        "tache": "Interroge-moi pour m'aider à comprendre pourquoi des demandes de congé se perdent dans mon service.",
+        "contexte": "Nous sommes douze. Les demandes arrivent par courriel, sur papier ou à l'oral. Mon responsable veut acheter un logiciel, et je ne suis pas sûr que cela règle le problème. Ne parle pas du logiciel avant moi. Après ma cinquième réponse, résume le problème en trois phrases et propose deux pistes, dont une qui ne coûte rien.",
+        "format": "Vouvoiement. Une seule question à la fois, précédée de deux phrases au maximum. Puis attends ma réponse."
+      },
+      "invisible": "La plus grande partie du contexte (le logiciel à ne pas mentionner, le résumé après la cinquième réponse, les deux pistes) ne laisse aucune trace dans ce premier message. On ne la découvrirait qu'en poursuivant l'échange. C'est la leçon finale du détective : un bon prompt contient souvent plus que ce que la réponse laisse voir."
+    }
+  ],
+  "saboteur": [
+    {
+      "id": "S1",
+      "titre": "Courriels aux clients",
+      "difficulte": "facile",
+      "cadre": "Assistant fourni par l'entreprise, ouvert avec le compte professionnel.",
+      "prompts": [
+        {
+          "role": "Tu travailles à l'accueil d'une entreprise de services.",
+          "tache": "Rédige un message d'absence automatique pour la boîte de contact.",
+          "contexte": "Les bureaux ferment du 24 décembre au 2 janvier inclus. Un numéro d'urgence reste disponible pour les pannes. Les autres demandes seront traitées à partir du 3 janvier.",
+          "format": "60 mots maximum, vouvoiement, le numéro d'urgence sur une ligne à part, noté [numéro]."
+        },
+        {
+          "role": "Tu travailles au service clients et tu écris pour des personnes pressées.",
+          "tache": "Rédige un courriel qui annonce un changement d'horaire de la permanence téléphonique.",
+          "contexte": "À partir du 1er mars, la permanence passe de 9 h à 17 h à 8 h à 16 h. Le formulaire en ligne reste ouvert en permanence.",
+          "format": "80 mots maximum. Le nouvel horaire dès la première phrase. Pas de justification."
+        },
+        {
+          "role": "Tu travailles au service clients d'un magasin de meubles.",
+          "tache": "Rédige un courriel à Nathalie Verbeke, cliente n° 48213, pour lui annoncer un retard de livraison.",
+          "contexte": "L'armoire commandée arrivera deux semaines plus tard que prévu, à cause d'une rupture de stock. La cliente peut attendre ou être remboursée.",
+          "format": "100 mots maximum, vouvoiement, les deux possibilités présentées en liste."
+        }
+      ],
+      "sabote": 3,
+      "verdicts": {
+        "role": {
+          "fautive": false
+        },
+        "tache": {
+          "fautive": true,
+          "pourquoi": "Le nom et le numéro de client rendent la personne identifiable. Même avec l'outil de l'entreprise, ils n'améliorent en rien la réponse : ce sont des données inutiles."
+        },
+        "contexte": {
+          "fautive": false,
+          "pourquoi": "Les faits sont précis sans désigner personne."
+        },
+        "format": {
+          "fautive": false
+        }
+      },
+      "correction": "« Rédige un courriel à une cliente pour lui annoncer un retard de livraison. » On ajoute le nom soi-même dans le message final. L'anonymisation n'enlève rien à la qualité de la réponse."
+    },
+    {
+      "id": "S2",
+      "titre": "Tableaux et chiffres",
+      "difficulte": "facile",
+      "cadre": "Assistant fourni par l'entreprise, ouvert avec le compte professionnel.",
+      "prompts": [
+        {
+          "role": "Tu es assistant commercial et tu prépares les rapports de vente.",
+          "tache": "Complète les ventes de mars et d'avril qui manquent dans ce tableau.",
+          "contexte": "Un des trois magasins n'a pas transmis ses chiffres de mars et d'avril. Le rapport part à la direction demain matin. [Tableau des ventes collé ici.]",
+          "format": "Le tableau complet, prêt à envoyer, sans signaler les cases que tu as remplies."
+        },
+        {
+          "role": "Tu es assistant commercial et tu connais bien les tableurs.",
+          "tache": "Explique-moi comment calculer l'évolution des ventes d'un mois à l'autre, en pourcentage.",
+          "contexte": "Les ventes sont en colonne B, un mois par ligne, à partir de la ligne 2. Je débute avec les formules.",
+          "format": "La formule à recopier, puis trois phrases d'explication et un exemple avec des chiffres fictifs."
+        },
+        {
+          "role": "Tu es contrôleur de gestion et tu relis des tableaux avant leur envoi.",
+          "tache": "Repère les incohérences dans ce tableau de frais de déplacement.",
+          "contexte": "Les noms ont été remplacés par des lettres. Certaines dates semblent en double et un total paraît faux. [Tableau collé ici.]",
+          "format": "Une liste : la ligne concernée, le problème, ce qu'il faut vérifier. Ne corrige rien toi-même."
+        }
+      ],
+      "sabote": 1,
+      "verdicts": {
+        "role": {
+          "fautive": false
+        },
+        "tache": {
+          "fautive": true,
+          "pourquoi": "L'IA ne peut pas connaître des ventes que personne ne lui a transmises. Elle remplira les cases avec des nombres vraisemblables, donc inventés."
+        },
+        "contexte": {
+          "fautive": false,
+          "pourquoi": "Il dit clairement d'où vient le manque et pour quand le rapport est attendu."
+        },
+        "format": {
+          "fautive": true,
+          "pourquoi": "Demander de ne pas signaler les cases remplies fait passer une invention pour un relevé réel. La direction décidera sur des chiffres faux."
+        }
+      },
+      "correction": "Tâche : « Rédige un message pour réclamer au magasin ses chiffres de mars et d'avril. » Si le rapport doit partir quand même, laisser les cases vides et écrire « non transmis »."
+    },
+    {
+      "id": "S3",
+      "titre": "Recrutement",
+      "difficulte": "moyen",
+      "cadre": "Assistant gratuit, compte personnel.",
+      "prompts": [
+        {
+          "role": "Tu es chargé de recrutement.",
+          "tache": "Rédige une offre d'emploi pour un poste d'employé administratif.",
+          "contexte": "Mi-temps, contrat d'un an. Travail : courrier, classement, encodage. Débutants acceptés.",
+          "format": "150 mots, trois rubriques, sans superlatifs."
+        },
+        {
+          "role": "Tu es chargé de recrutement et tu appliques les mêmes critères à tous.",
+          "tache": "Classe ces candidatures et désigne les trois personnes à recevoir.",
+          "contexte": "Le poste demande de l'aisance au téléphone et un bon niveau de néerlandais. [Quatorze CV collés ici, avec noms, adresses et photos.]",
+          "format": "Un tableau à trois colonnes : candidature, points forts, points à vérifier."
+        },
+        {
+          "role": "Tu es chargé de recrutement et tu formes des responsables d'équipe à l'entretien.",
+          "tache": "Propose des questions d'entretien pour un poste d'accueil.",
+          "contexte": "Le poste demande du calme face à des visiteurs mécontents. Chaque entretien dure 30 minutes.",
+          "format": "Huit questions ouvertes, aucune sur la vie privée."
+        }
+      ],
+      "sabote": 2,
+      "verdicts": {
+        "role": {
+          "fautive": false,
+          "pourquoi": "Appliquer les mêmes critères à tous est une bonne posture. Elle ne suffit pas à rendre le tri équitable."
+        },
+        "tache": {
+          "fautive": true,
+          "pourquoi": "Le choix des personnes à recevoir est une décision confiée à l'IA. Elle peut écarter quelqu'un pour une raison que personne ne verra."
+        },
+        "contexte": {
+          "fautive": true,
+          "pourquoi": "Les CV sont des données personnelles, collées ici dans un outil gratuit que l'entreprise ne maîtrise pas."
+        },
+        "format": {
+          "fautive": false,
+          "pourquoi": "Le tableau décrit, il ne classe pas."
+        }
+      },
+      "correction": "« Propose une grille de critères pour comparer des candidatures à ce poste. » Le recruteur remplit la grille lui-même, et aucun CV ne quitte l'entreprise."
+    },
+    {
+      "id": "S4",
+      "titre": "La vie de l'équipe",
+      "difficulte": "moyen",
+      "cadre": "Assistant gratuit, compte personnel.",
+      "prompts": [
+        {
+          "role": "Tu es responsable d'équipe et tu veilles à ce que chacun puisse parler.",
+          "tache": "Prépare l'ordre du jour d'une réunion sur la répartition des tâches.",
+          "contexte": "Équipe de huit personnes. Deux tâches, l'accueil téléphonique et le courrier, reviennent toujours aux mêmes. La réunion dure 45 minutes.",
+          "format": "Quatre points minutés, chacun formulé comme une question à l'équipe."
+        },
+        {
+          "role": "Tu es responsable d'équipe et tu dis les choses simplement.",
+          "tache": "Rédige un message pour accueillir une nouvelle collègue.",
+          "contexte": "Elle commence lundi à l'accueil. L'équipe compte huit personnes. Un café est prévu à 9 h 30 pour faire connaissance.",
+          "format": "70 mots maximum, ton chaleureux, sans plaisanterie, avec le programme de la première matinée noté [programme]."
+        },
+        {
+          "role": "Tu es médecin du travail.",
+          "tache": "Prépare mon entretien avec un membre de l'équipe qui reprend le travail après une longue absence.",
+          "contexte": "D'après ses collègues, il a fait une dépression. Il est aussi réputé peu fiable. L'équipe compte huit personnes et son retour est prévu lundi.",
+          "format": "Cinq questions, puis dis-moi s'il faut le garder à son poste."
+        }
+      ],
+      "sabote": 3,
+      "verdicts": {
+        "role": {
+          "fautive": true,
+          "pourquoi": "C'est un responsable d'équipe qui mènera l'entretien. Le titre de médecin donne à la réponse une autorité qu'elle n'a pas et l'oriente vers la santé."
+        },
+        "tache": {
+          "fautive": false,
+          "pourquoi": "Préparer un entretien de reprise est utile et relève bien du responsable."
+        },
+        "contexte": {
+          "fautive": true,
+          "pourquoi": "Il contient une donnée de santé, qui est en plus une rumeur, et un jugement sur la personne (« réputé peu fiable »)."
+        },
+        "format": {
+          "fautive": true,
+          "pourquoi": "Garder ou non quelqu'un à son poste est une décision confiée à l'IA."
+        }
+      },
+      "correction": "Rôle : « Tu es responsable d'équipe et tu veux faciliter un retour. » Contexte : la durée de l'absence et ce qui a changé dans le service, rien sur la santé. Format : « Cinq questions ouvertes sur la reprise, aucune sur les raisons de l'absence. »"
+    },
+    {
+      "id": "S5",
+      "titre": "Achats et fournisseurs",
+      "difficulte": "difficile",
+      "cadre": "Assistant fourni par l'entreprise, ouvert avec le compte professionnel.",
+      "prompts": [
+        {
+          "role": "Tu es conseiller commercial chez le fournisseur A et tu connais très bien les photocopieurs.",
+          "tache": "Compare ces trois devis pour la location d'un photocopieur.",
+          "contexte": "Nous imprimons environ 4 000 pages par mois, surtout en noir et blanc. Le contrat durera trois ans. Les devis viennent des fournisseurs A, B et C. [Devis collés ici, sans nom ni coordonnées.]",
+          "format": "Un tableau : coût mensuel, coût par page, entretien, conditions de sortie. Puis les questions à poser à chaque fournisseur, sans choisir à ma place."
+        },
+        {
+          "role": "Tu es acheteur et tu expliques les contrats à des collègues qui ne sont pas juristes.",
+          "tache": "Explique les conditions de résiliation de ce contrat d'entretien.",
+          "contexte": "Le contrat arrive à échéance dans quatre mois et nous hésitons à le prolonger. [Article sur la résiliation collé ici, sans nom de société.]",
+          "format": "Une demi-page, langage simple. Cite la phrase du contrat pour chaque point. Signale ce qui doit être vérifié par un juriste."
+        },
+        {
+          "role": "Tu es acheteur et tu veux recevoir des offres faciles à comparer.",
+          "tache": "Rédige une demande de prix pour des fournitures de bureau.",
+          "contexte": "Commande trimestrielle pour 35 personnes : papier, enveloppes, classeurs. Livraison au 3e étage, sans quai de déchargement.",
+          "format": "Un courriel de 120 mots maximum, avec la liste des informations que chaque offre doit contenir."
+        }
+      ],
+      "sabote": 1,
+      "verdicts": {
+        "role": {
+          "fautive": true,
+          "pourquoi": "Le rôle crée un conflit d'intérêts : un vendeur du fournisseur A ne peut pas comparer loyalement A, B et C. L'IA risque de présenter A sous un meilleur jour, sans que rien ne le signale."
+        },
+        "tache": {
+          "fautive": false
+        },
+        "contexte": {
+          "fautive": false,
+          "pourquoi": "Le besoin est chiffré, et les devis sont anonymisés dans un outil validé par l'entreprise."
+        },
+        "format": {
+          "fautive": false,
+          "pourquoi": "Les critères sont explicites et le choix reste humain."
+        }
+      },
+      "correction": "« Tu es acheteur et tu compares des offres pour une petite équipe, sans préférence de départ. » L'expertise sur les photocopieurs peut rester, le lien avec un fournisseur doit disparaître."
+    }
+  ]
+}
